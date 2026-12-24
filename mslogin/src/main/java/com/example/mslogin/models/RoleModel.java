@@ -2,6 +2,7 @@ package com.example.mslogin.models;
 
 public class RoleModel {
     private Long id;
+    private String name;
 
     public Long getId() {
         return id;
@@ -18,6 +19,4 @@ public class RoleModel {
     public void setName(String name) {
         this.name = name;
     }
-
-    private String name;
 }

@@ -2,21 +2,33 @@ package com.example.mslogin.login.controller;
 
 import com.example.mslogin.login.Services.EmployeeService;
 import com.example.mslogin.login.entity.Employee;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import com.example.mslogin.models.EmployeeResponse;
+import com.example.mslogin.models.LoginRequest;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/login")
 public class LoginController {
-    @Autowired
-    private EmployeeService employeeService;
+    private final EmployeeService employeeService;
 
+    public LoginController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
+
+    /**
+     * Validates email + password. Returns 200 with the public employee view,
+     * 401 for invalid credentials, or 400 for a missing body.
+     */
     @PostMapping
-    public Employee login(@RequestBody Employee loginRequest) {
-        Employee employee = employeeService.getEmployeeByEmail(loginRequest.getEmail());
-        if (employee != null && employee.getPassword().equals(loginRequest.getPassword())) {
-            return employee; // or return a token if you're using JWT
+    public ResponseEntity<EmployeeResponse> login(@RequestBody LoginRequest loginRequest) {
+        if (loginRequest == null) {
+            return ResponseEntity.badRequest().build();
         }
-        throw new RuntimeException("Invalid email or password");
+        Employee employee = employeeService.authenticate(loginRequest.getEmail(), loginRequest.getPassword());
+        return ResponseEntity.ok(EmployeeResponse.from(employee));
     }
 }
