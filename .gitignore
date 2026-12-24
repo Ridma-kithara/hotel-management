@@ -1,0 +1,22 @@
+# Maven build output (never commit compiled classes)
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Local configuration, secrets and logs
+.env
+.env.*
+*.log
+src/main/resources/application-local.properties
+*.mv.db
+*.trace.db
+
+# OS files
+.DS_Store
+Thumbs.db
